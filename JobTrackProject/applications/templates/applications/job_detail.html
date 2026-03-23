@@ -1,0 +1,20 @@
+<style>
+    body { font-family: Arial; padding: 20px; }
+    p { font-size: 18px; }
+</style>
+
+<h1>{{ job.company_name }}</h1>
+
+<p><b>Role:</b> {{ job.role }}</p>
+<p><b>Date:</b> {{ job.application_date }}</p>
+<p><b>Status:</b> {{ job.status }}</p>
+<p><b>Notes:</b> {{ job.notes }}</p>
+
+<a href="/delete/{{ job.slug }}/" 
+   onclick="return confirm('Are you sure you want to delete?')"
+   style="color:red;">
+   Delete
+</a>
+<br><br>
+
+<a href="/">Back</a>

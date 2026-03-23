@@ -1,0 +1,43 @@
+<title>JobTrack</title>
+
+<h1>Job Applications</h1>
+
+<a href="/create/" style="background:green; color:white; padding:10px; border-radius:5px;">+ Add New Job</a>
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Company</th>
+        <th>Role</th>
+        <th>Status</th>
+    </tr>
+
+    {% for job in jobs %}
+    <tr>
+        <td>{{ job.company_name }}</td>
+        <td>
+            <a href="/job/{{ job.slug }}/">{{ job.role }}</a>
+        </td>
+        <td>{{ job.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<style>
+    body {
+        font-family: Arial;
+        background-color: #f4f4f4;
+        padding: 20px;
+    }
+    h1 {
+        color: #333;
+    }
+    a {
+        text-decoration: none;
+        color: blue;
+        font-weight: bold;
+    }
+    li {
+        background: white;
+        margin: 10px;
+        padding: 10px;
+        border-radius: 8px;
+    }
+</style>
